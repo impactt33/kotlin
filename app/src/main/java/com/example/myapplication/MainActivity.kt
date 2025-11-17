@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBack
@@ -50,6 +51,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.VerticalAlignmentLine
@@ -77,7 +79,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    ConverterChanger()
+                    Task5()
                 }
             }
         }
@@ -97,6 +99,49 @@ fun Hello(name: String?, modifier: Modifier = Modifier) {
         modifier = modifier,
         fontSize = 30.sp
     )
+}
+
+@Composable
+fun Task5(){
+    Column(
+        modifier = Modifier.fillMaxSize()
+            .padding(40.dp),
+        verticalArrangement = Arrangement.Top,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        SelectionContainer(
+        ) {
+            Text(
+                text = "This text is selectable!!",
+                fontSize = 40.sp,
+                textAlign = TextAlign.Center,
+                lineHeight = 40.sp
+            )
+        }
+    }
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.background(Color.Gray)
+                .height(100.dp)
+                .fillMaxSize()
+            ) {
+
+        }
+    }
+
+}
+
+@Preview(
+    showSystemUi = true,
+)
+@Composable
+fun Task5Preview() {
+    Task5()
 }
 
 @Composable
