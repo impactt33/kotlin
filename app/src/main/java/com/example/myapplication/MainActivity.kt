@@ -20,10 +20,12 @@ import androidx.compose.foundation.layout.captionBarPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
@@ -44,21 +46,26 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.VerticalAlignmentLine
+import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextLayoutInput
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.PermissionChecker
 import com.example.myapplication.ui.theme.MyApplicationTheme
+import kotlin.math.round
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,7 +87,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Task5()
+                    ConverterChanger()
                 }
             }
         }
@@ -136,13 +144,6 @@ fun Task5(){
 
 }
 
-@Preview(
-    showSystemUi = true,
-)
-@Composable
-fun Task5Preview() {
-    Task5()
-}
 
 @Composable
 fun PrintText(text: String, modifier: Modifier = Modifier) {
@@ -170,8 +171,11 @@ fun PrintText(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun ConverterChanger() {
 
-    var inputValue by remember { mutableStateOf("") }
-    var isDropdownOpen by remember { mutableStateOf(false) }
+    var inputValue by rememberSaveable() { mutableStateOf("") }
+    var isDropdownOpen by rememberSaveable() { mutableStateOf(false) }
+    var textOnSelectBtn by remember { mutableStateOf("select") }
+    var rate by remember { mutableDoubleStateOf(1.0) }
+    var result by remember { mutableDoubleStateOf(0.0) }
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -186,7 +190,7 @@ fun ConverterChanger() {
         //<editor-fold desc="Input Value">
         OutlinedTextField(
             value = inputValue,
-            label = {Text("Enter amount in EURO")},
+            label = { Text("Enter amount in EURO") },
             onValueChange = {
                 inputValue = it
             },
@@ -208,7 +212,7 @@ fun ConverterChanger() {
                     border = BorderStroke(2.dp, Color.DarkGray)
                 ) {
                     Text(
-                        "Select",
+                        text = textOnSelectBtn,
                         modifier = Modifier.padding(7.dp)
                     )
                     Icon(
@@ -228,19 +232,31 @@ fun ConverterChanger() {
                         text = {
                             Text("USD - 1.15")
                         },
-                        onClick = { }
+                        onClick = {
+                            isDropdownOpen = false
+                            textOnSelectBtn = "USD - 1.15"
+                            rate = 1.15
+                        }
                     )
                     DropdownMenuItem(
                         text = {
                             Text("RUB - 107.15")
                         },
-                        onClick = { }
+                        onClick = {
+                            isDropdownOpen = false
+                            textOnSelectBtn = "RUB - 107.15"
+                            rate = 107.15
+                        }
                     )
                     DropdownMenuItem(
                         text = {
                             Text("KZH - 214.65")
                         },
-                        onClick = { }
+                        onClick = {
+                            isDropdownOpen = false
+                            textOnSelectBtn = "KZH - 214.65"
+                            rate = 214.65
+                        }
                     )
                 }
                 //</editor-fold>
@@ -279,10 +295,12 @@ fun ConverterChanger() {
             //<editor-fold desc="Calculate Button">
             Button(
                 onClick = {
-                Toast.makeText(
-                    context,
-                    "You click the button!",
-                    Toast.LENGTH_SHORT).show()
+                    result = round(inputValue.toDouble()*rate*100) / 100.0
+                    Toast.makeText(
+                        context,
+                        "There is $result!",
+                        Toast.LENGTH_SHORT
+                        ).show()
                 },
                 modifier = Modifier.padding(0.dp)
                     .shadow(6.dp),
@@ -297,6 +315,27 @@ fun ConverterChanger() {
             //</editor-fold>
 
         }
+        Spacer(modifier = Modifier.height(20.dp))
+        Box(
+            modifier = Modifier.background(
+                color = Color.Blue,
+                shape = RoundedCornerShape(16.dp))
+                .heightIn(min = 60.dp)
+                .widthIn(min = 160.dp)
+                .border(
+                    width = 2.dp,
+                    color = Color.DarkGray,
+                    shape = RoundedCornerShape(16.dp)
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "Result: $result",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color.White
+            )
+        }
     }
 
 }
@@ -309,38 +348,3 @@ fun ConverterChanger() {
 fun ConverterChangerPreview() {
     ConverterChanger()
 }
-
-@Preview(
-    name = "Portrait",
-    showSystemUi = true
-)
-@Composable
-fun PrintTextPreview() {
-    MyApplicationTheme {
-        val resource = "Jetpack Compose — это современный набор инструментов для создания " +
-                "пользовательского интерфейса (UI) на Android, разработанный Google"
-        PrintText(resource)
-    }
-}
-
-//@Preview(
-//    name = "Landscape",
-//    showSystemUi = true,
-//)
-//@Composable
-//fun HelloPreviewLandscape() {
-//    MyApplicationTheme {
-//        Hello(null)
-//    }
-//}
-//
-//@Preview(
-//    name = "Round",
-//    showSystemUi = true
-//)
-//@Composable
-//fun HelloPreviewRound() {
-//    MyApplicationTheme {
-//        Hello(null)
-//    }
-//}
