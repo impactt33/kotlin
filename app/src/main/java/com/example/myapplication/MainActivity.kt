@@ -1,6 +1,7 @@
 package com.example.myapplication
 
 import android.R
+import android.annotation.SuppressLint
 import android.content.res.Configuration.UI_MODE_TYPE_WATCH
 import android.graphics.Paint
 import android.os.Bundle
@@ -9,6 +10,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
@@ -55,17 +59,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.layout.VerticalAlignmentLine
 import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextLayoutInput
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -144,6 +152,13 @@ fun Task5(){
 
 }
 
+@Preview(
+    showSystemUi = true,
+)
+@Composable
+fun Task5Preview() {
+    Task5()
+}
 
 @Composable
 fun PrintText(text: String, modifier: Modifier = Modifier) {
@@ -348,3 +363,38 @@ fun ConverterChanger() {
 fun ConverterChangerPreview() {
     ConverterChanger()
 }
+
+@Preview(
+    name = "Portrait",
+    showSystemUi = true
+)
+@Composable
+fun PrintTextPreview() {
+    MyApplicationTheme {
+        val resource = "Jetpack Compose — это современный набор инструментов для создания " +
+                "пользовательского интерфейса (UI) на Android, разработанный Google"
+        PrintText(resource)
+    }
+}
+
+//@Preview(
+//    name = "Landscape",
+//    showSystemUi = true,
+//)
+//@Composable
+//fun HelloPreviewLandscape() {
+//    MyApplicationTheme {
+//        Hello(null)
+//    }
+//}
+//
+//@Preview(
+//    name = "Round",
+//    showSystemUi = true
+//)
+//@Composable
+//fun HelloPreviewRound() {
+//    MyApplicationTheme {
+//        Hello(null)
+//    }
+//}
