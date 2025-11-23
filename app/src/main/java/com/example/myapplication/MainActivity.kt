@@ -1,6 +1,7 @@
 package com.example.myapplication
 
 import android.R
+import android.annotation.SuppressLint
 import android.content.res.Configuration.UI_MODE_TYPE_WATCH
 import android.graphics.Paint
 import android.os.Bundle
@@ -9,6 +10,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +27,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
@@ -32,8 +36,10 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +48,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,16 +57,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.layout.VerticalAlignmentLine
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextLayoutInput
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -86,20 +99,48 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Hello(name: String?, modifier: Modifier = Modifier) {
-    var text = ""
-    text = when(name) {
-        null -> "Name is not declared!"
-        else -> "Hello, $name!"
+    Scaffold(
+        topBar = {
+            TopAppBar (
+                title = { Text("Hello") },
+                colors = TopAppBarColors(
+                    containerColor = Color.Red,
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.Green,
+                    actionIconContentColor = Color.Black,
+                    scrolledContainerColor = Color.Green
+                )
+            )
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier.fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            var text = ""
+            text = when(name) {
+                null -> "Name is not declared!"
+                else -> "Hello, $name!"
+            }
+            Text(
+                text = text,
+                modifier = modifier,
+                fontSize = 30.sp
+            )
+        }
     }
-
-    Text(
-        text = text,
-        modifier = modifier,
-        fontSize = 30.sp
-    )
 }
+//
+//@Preview(
+//    showSystemUi = true
+//)
+//@Composable
+//fun HelloPreview() {
+//    Hello("oleg")
+//}
 
 @Composable
 fun Task5(){
@@ -136,13 +177,6 @@ fun Task5(){
 
 }
 
-@Preview(
-    showSystemUi = true,
-)
-@Composable
-fun Task5Preview() {
-    Task5()
-}
 
 @Composable
 fun PrintText(text: String, modifier: Modifier = Modifier) {
@@ -300,27 +334,47 @@ fun ConverterChanger() {
     }
 
 }
+//
+//@Preview(
+//    showBackground = true,
+//    showSystemUi = true,
+//)
+//@Composable
+//fun ConverterChangerPreview() {
+//    ConverterChanger()
+//}
 
-@Preview(
-    showBackground = true,
-    showSystemUi = true,
-)
+
 @Composable
-fun ConverterChangerPreview() {
-    ConverterChanger()
+fun Task6() {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier.width(240.dp)
+                .height(120.dp)
+                .fillMaxSize()
+                .background(color = Color.Blue),
+            contentAlignment = Alignment.TopEnd
+        ) {
+//            Image(
+//                painter = painterResource(id = R.drawable.),
+//                contentDescription = "Circle",
+//                modifier = Modifier.size(100.dp)
+//                    .clip(CircleShape)
+//            )
+        }
+    }
 }
 
 @Preview(
-    name = "Portrait",
     showSystemUi = true
 )
 @Composable
-fun PrintTextPreview() {
-    MyApplicationTheme {
-        val resource = "Jetpack Compose — это современный набор инструментов для создания " +
-                "пользовательского интерфейса (UI) на Android, разработанный Google"
-        PrintText(resource)
-    }
+fun Task6Preview() {
+    Task6()
 }
 
 //@Preview(
